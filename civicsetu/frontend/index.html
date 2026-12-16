@@ -996,7 +996,7 @@ function staffLogin(){const er=g('lg-e1'),id=g('lg-sid').value.trim().toUpperCas
   enter({id,name:u.n,des:u.d,role:u.r})},30)}
 document.querySelectorAll('[name=lg-role]').forEach(r=>r.onchange=()=>{const st=document.querySelector('[name=lg-role]:checked').value!=='citizen';g('lg-cit').classList.toggle('hidden',st);g('lg-staff').classList.toggle('hidden',!st);g('lg-e1').textContent=''});
 g('lg-show').onchange=e=>{g('lg-spw').type=e.target.checked?'text':'password'};
-function enter(u,quiet){g('login').remove();try{sessionStorage.setItem('ct_demo_user',JSON.stringify(u.id?{id:u.id,role:u.role,ts:u.ts||Date.now()}:u))}catch(e){}
+function enter(u,quiet){clearInterval(tE);clearInterval(tR);g('login').remove();try{sessionStorage.setItem('ct_demo_user',JSON.stringify(u.id?{id:u.id,role:u.role,ts:u.ts||Date.now()}:u))}catch(e){}
  const ok=VIEWS[u.role],keep=NAV.filter(n=>ok.includes(n[0]));NAV.splice(0,NAV.length,...keep);
  const _go=go;go=v=>ok.includes(v)||v==='register'&&ok.includes('register')?_go(v):(toast('Not available','Your '+LBL[u.role]+' view cannot open this page.','coral'));
  const av=document.querySelector('[data-go=settings] span.rounded-full');if(av)av.textContent=u.name.slice(0,2).toUpperCase();
@@ -1005,7 +1005,7 @@ function enter(u,quiet){g('login').remove();try{sessionStorage.setItem('ct_demo_
  _go(START[u.role]);document.querySelectorAll('#v-overview h1,#v-home h1').forEach(h=>{if(/Welcome to CivicSetu/.test(h.textContent))h.textContent='Welcome, '+u.name+'!'});
  if(!quiet)toast('Welcome, '+u.name,LBL[u.role]+' view · demo data','emer')}
 function timers(){clearInterval(tE);clearInterval(tR);let r=30;const rs=g('lg-rs');rs.disabled=true;rs.textContent='Resend in 30s';
- tE=setInterval(()=>{const e=Math.round((exp-Date.now())/1e3);g('lg-exp').textContent=e>0?Math.floor(e/60)+':'+String(e%60).padStart(2,'0'):'expired';if(e<=0)clearInterval(tE)},1e3);
+ tE=setInterval(()=>{const e=Math.round((exp-Date.now())/1e3);tE=setInterval(()=>{const el=g('lg-exp');if(!el){clearInterval(tE);return}const e=Math.round((exp-Date.now())/1e3);el.textContent=e>0?Math.floor(e/60)+':'+String(e%60).padStart(2,'0'):'expired';if(e<=0)clearInterval(tE)},1e3);=e>0?Math.floor(e/60)+':'+String(e%60).padStart(2,'0'):'expired';if(e<=0)clearInterval(tE)},1e3);
  tR=setInterval(()=>{r--;if(r<=0){clearInterval(tR);rs.disabled=false;rs.textContent='Resend OTP'}else rs.textContent='Resend in '+r+'s'},1e3)}
 function send(){const b=g('lg-b1');b.disabled=true;b.textContent='Sending…';setTimeout(()=>{otp=String(100000+crypto.getRandomValues(new Uint32Array(1))[0]%900000);exp=Date.now()+3e5;tries=0;
  g('lg-f1').classList.add('hidden');g('lg-f2').classList.remove('hidden');g('lg-ph').textContent='+91 '+phone;g('lg-dv').textContent=otp;g('lg-otp').value='';g('lg-e2').textContent='';timers();g('lg-otp').focus();b.disabled=false;b.textContent='Continue'},700)}
