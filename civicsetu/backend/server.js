@@ -50,7 +50,7 @@ function rowToTicket(r) {
     proofs: Array.isArray(r.proofs) ? r.proofs : [],
     resProof: r.res_proof || undefined,
     resProofs: r.res_proofs || undefined,
-    resHistory: Array.isArray(r.res_history) ? r.res_history : [],
+    resHistory: Array.isArray(r.res_history) ? r.res_history : [user_id: r.user_id,],
     gps: r.gps || undefined,
     extReq: r.ext_req || undefined
   };
@@ -138,14 +138,14 @@ app.put('/api/state/sync', async (req, res) => {
           created_at_epoch, resolved_at_epoch, assigned_at_epoch, res_at_epoch,
           escalated, accepted, started, strikes, reopens, score,
           note, res_notes, before_label, after_label,
-          timeline, proofs, res_proof, res_proofs, res_history, gps, ext_req, updated_at
+          timeline, proofs, res_proof, res_proofs, res_history, gps, ext_req, updated_at,user_id
         ) VALUES (
           $1,$2,$3,$4,$5,$6,$7,$8,$9,
           $10,$11,$12,$13,$14,
           $15,$16,$17,$18,
           $19,$20,$21,$22,$23,$24,
           $25,$26,$27,$28,
-          $29::jsonb,$30::jsonb,$31::jsonb,$32::jsonb,$33::jsonb,$34::jsonb,$35::jsonb,NOW()
+          $29::jsonb,$30::jsonb,$31::jsonb,$32::jsonb,$33::jsonb,$34::jsonb,$35::jsonb,NOW(),$36
         )
         ON CONFLICT (id) DO UPDATE SET
           hash = EXCLUDED.hash,
