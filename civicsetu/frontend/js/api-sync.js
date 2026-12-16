@@ -25,14 +25,14 @@
     };
   }
 
-  async function pushStateNow() {
+  async function pushStateNow()const user = (await supabase.auth.getUser()).data.user; {
     if (!hydrated || syncing) return;
     syncing = true;
     try {
       const res = await fetch(`${API}/state/sync`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(serializeState())
+        body: JSON.stringify({ state: serializeState(), user_id: user?.id }),
       });
       if (res.ok) setDbBadge(true);
     } catch (err) {
